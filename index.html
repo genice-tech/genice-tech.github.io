@@ -5,10 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Bahaeldin Osman | Odoo, Python & Backend Developer</title>
   <meta name="description" content="Portfolio of Bahaeldin Osman Mohamed: Odoo 17/18 ERP modules, Python automation, AI OCR, and FastAPI / Spring Boot backends." />
+  <meta name="author" content="Bahaeldin Osman Mohamed" />
   <meta name="theme-color" content="#0c1413" />
+  <meta name="color-scheme" content="dark" />
+
+  <!-- Favicon + touch icon (uses the profile photo) -->
+  <link rel="icon" type="image/jpeg" href="images/profile.jpg" />
+  <link rel="apple-touch-icon" href="images/profile.jpg" />
+
+  <!-- Preload profile photo for faster LCP -->
+  <link rel="preload" as="image" href="images/profile.jpg" fetchpriority="high" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://genice-tech.github.io" />
+  <meta property="og:title" content="Bahaeldin Osman | Odoo, Python & Backend Developer" />
+  <meta property="og:description" content="Custom Odoo 17/18 modules, Python automation, AI OCR, and secure FastAPI / Spring Boot REST APIs." />
+  <meta property="og:image" content="https://genice-tech.github.io/images/profile.jpg" />
+  <meta property="og:image:alt" content="Bahaeldin Osman Mohamed — بهاء الدين عثمان محمد" />
+  <meta property="og:image:width" content="400" />
+  <meta property="og:image:height" content="400" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Bahaeldin Osman | Odoo, Python & Backend Developer" />
+  <meta name="twitter:description" content="Custom Odoo 17/18 modules, Python automation, AI OCR, and secure FastAPI / Spring Boot REST APIs." />
+  <meta name="twitter:image" content="https://genice-tech.github.io/images/profile.jpg" />
+
+  <!-- Structured data: Person -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Bahaeldin Osman Mohamed",
+      "alternateName": "بهاء الدين عثمان محمد",
+      "url": "https://genice-tech.github.io",
+      "image": "https://genice-tech.github.io/images/profile.jpg",
+      "jobTitle": "Software Developer (Odoo, Python, Java)",
+      "email": "mailto:bahaeldin.bahaa@gmail.com",
+      "sameAs": [
+        "https://github.com/nice247",
+        "https://linkedin.com/in/bahaeldin-osman-mohamed-5336b6378"
+      ],
+      "knowsAbout": ["Odoo", "Python", "FastAPI", "Spring Boot", "Java", "PostgreSQL", "Docker", "AI OCR", "ERP"]
+    }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <style>
     :root {
       --bg: #0c1413;
@@ -44,6 +90,15 @@
     :focus-visible { outline: 2px solid var(--sand); outline-offset: 3px; border-radius: 6px; }
     .container { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: 20px; }
     .ltr { direction: ltr; unicode-bidi: embed; display: inline-block; }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute; top: -60px; inset-inline-start: 16px;
+      background: var(--sand); color: var(--on-sand);
+      padding: 10px 16px; border-radius: 8px; font-weight: 700;
+      z-index: 999; transition: top .2s;
+    }
+    .skip-link:focus { top: 12px; }
 
     /* Header */
     header {
@@ -103,6 +158,26 @@
     .profile-card {
       background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px;
     }
+
+    /* Profile photo */
+    .profile-photo-wrap {
+      display: flex; justify-content: center; margin-bottom: 18px;
+    }
+    .profile-photo {
+      width: 132px; height: 132px;
+      border-radius: 50%;
+      object-fit: cover; object-position: center;
+      border: 3px solid var(--sand);
+      box-shadow: 0 0 0 6px var(--surface-2), 0 12px 30px rgba(0, 0, 0, 0.45);
+      background: var(--surface-2);
+      display: block;
+      animation: profileIn .5s ease-out both;
+    }
+    @keyframes profileIn {
+      from { opacity: 0; transform: scale(0.94); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
     .profile-card h2 { font-size: 0.95rem; color: var(--muted); font-weight: 500; margin-bottom: 14px; }
     .contact-list { list-style: none; display: grid; gap: 8px; }
     .contact-list a {
@@ -259,439 +334,471 @@
       .contact-box { padding: 20px; }
       .modal-card { padding: 20px; }
       .modal-actions .btn { flex: 1 1 100%; }
+      .profile-photo { width: 110px; height: 110px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       * { transition: none !important; }
+      .profile-photo { animation: none; }
+    }
+
+    /* Print */
+    @media print {
+      header, .skip-link, .menu-btn, .lang-toggle, .filter-bar, .hero-cta,
+      .project-footer, .modal-backdrop, .lightbox, .toast, footer { display: none !important; }
+      body { background: #fff; color: #111; }
+      .container { max-width: 100%; padding: 0 10mm; }
+      section { padding: 12px 0; page-break-inside: avoid; }
+      .project-card, .service-card, .profile-card { border: 1px solid #ccc; }
+      .pills .pill { background: #f2f2f2; color: #111; border-color: #ccc; }
+      a { color: #111; }
+      .btn { border: 1px solid #ccc; color: #111; }
+      .btn-primary, .btn-wa { background: #f2f2f2; color: #111; }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="Home">
-        <span class="brand-mark">BO</span>
-        <span class="brand-name" data-i18n="brand">بهاء الدين عثمان</span>
-      </a>
-      <nav class="nav-links" id="navLinks" aria-label="Main">
-        <a href="#about" data-i18n="nav_about">نبذة</a>
-        <a href="#services" data-i18n="nav_services">ما أقدمه</a>
-        <a href="#portfolio" data-i18n="nav_portfolio">أعمالي</a>
-        <a href="#contact" data-i18n="nav_contact">تواصل معي</a>
-      </nav>
-      <div class="nav-actions">
-        <div class="lang-toggle" role="group" aria-label="Language">
-          <button type="button" class="lang-btn" data-lang="ar">عربي</button>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
-        </div>
-        <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
+<a class="skip-link" href="#about" data-i18n="skip">تخطَّ إلى المحتوى</a>
+
+<header>
+  <div class="container nav-inner">
+    <a href="#top" class="brand" aria-label="Home">
+      <span class="brand-mark">BO</span>
+      <span class="brand-name" data-i18n="brand">بهاء الدين عثمان</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#about" data-i18n="nav_about">نبذة</a>
+      <a href="#services" data-i18n="nav_services">ما أقدمه</a>
+      <a href="#portfolio" data-i18n="nav_portfolio">أعمالي</a>
+      <a href="#contact" data-i18n="nav_contact">تواصل معي</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="ar">عربي</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
       </div>
-    </div>
-  </header>
-
-  <main id="top">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <p class="hero-role" data-i18n="hero_role">مطوّر برمجيات: Odoo وPython وJava</p>
-          <h1 data-i18n="hero_title">أبني أنظمة ERP وواجهات برمجية تعمل بثقة في الإنتاج</h1>
-          <p class="lead" data-i18n="hero_sub">أنا بهاء الدين عثمان. أطوّر وحدات Odoo 17/18 المخصصة، وأتمتة البيانات بـ Python، وخدمات REST آمنة باستخدام FastAPI وSpring Boot، مع تكامل الذكاء الاصطناعي لقراءة المستندات.</p>
-          <div class="hero-cta">
-            <a class="btn btn-wa" href="https://wa.me/249902642768" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.3L2 22l4.8-1.2A11 11 0 1 0 20.5 3.5Zm-8.5 17a9 9 0 0 1-4.6-1.3l-.3-.2-2.8.7.8-2.7-.2-.3A9 9 0 1 1 12 20.500Zm5-6.700c-.3-.1-1.600-.8-1.900-.9s-.4-.1-.6.1-.7.9-.9 1.100-.3.200-.6.100a7.400 7.400 0 0 1-3.700-3.200c-.3-.5.300-.5.800-1.500a.5.500 0 0 0 0-.5l-.9-2c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.800 11.900 11.900 0 0 0 4.600 4.100c1.700.7 2.400.8 3.200.7a2.700 2.700 0 0 0 1.800-1.300 2.200 2.200 0 0 0 .2-1.300c-.1-.1-.3-.2-.6-.3Z"/></svg>
-              <span data-i18n="btn_whatsapp">راسلني على واتساب</span>
-            </a>
-            <a class="btn btn-outline" href="#portfolio" data-i18n="btn_work">شاهد أعمالي</a>
-          </div>
-        </div>
-
-        <aside class="profile-card" aria-labelledby="contactTitle">
-          <h2 id="contactTitle" data-i18n="card_title">طرق التواصل</h2>
-          <ul class="contact-list">
-            <li><a href="https://wa.me/249902642768" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.400 7.800L3 21l1.300-4.400A9 9 0 1 1 21 12Z"/></svg>
-              <span class="ltr">+249 90 264 2768</span></a></li>
-            <li><a href="mailto:bahaeldin.bahaa@gmail.com">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-              <span class="ltr">bahaeldin.bahaa@gmail.com</span></a></li>
-            <li><a href="https://linkedin.com/in/bahaeldin-osman-mohamed-5336b6378" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.500 3A1.800 1.800 0 1 0 4.500 6.600 1.800 1.800 0 0 0 4.500 3ZM3 8.500h3V21H3V8.500Zm5.500 0h2.900v1.700c.5-.9 1.600-1.900 3.400-1.900 3.400 0 4.200 2.200 4.200 5.200V21h-3v-6.700c0-1.600 0-3.400-2.100-3.400s-2.400 1.600-2.400 3.300V21h-3V8.500Z"/></svg>
-              <span>LinkedIn</span></a></li>
-            <li><a href="https://github.com/nice247" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.200 19.500c.5.100.7-.2.7-.5v-1.800c-2.800.6-3.400-1.200-3.400-1.200-.5-1.100-1.100-1.500-1.100-1.500-.9-.6.100-.6.100-.6 1 .1 1.500 1 1.500 1 .9 1.500 2.300 1.100 2.900.8.1-.7.4-1.100.6-1.400-2.200-.3-4.600-1.100-4.600-5 0-1.100.4-2 1-2.700-.1-.3-.5-1.300.1-2.700 0 0 .8-.3 2.700 1a9.300 9.300 0 0 1 5 0c1.900-1.300 2.700-1 2.700-1 .6 1.400.2 2.400.1 2.700.6.700 1 1.600 1 2.700 0 3.900-2.400 4.700-4.600 5 .4.300.7.900.7 1.900v2.800c0 .3.200.6.700.5A10 10 0 0 0 12 2Z"/></svg>
-              <span class="ltr">github.com/nice247</span></a></li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-
-    <section id="about">
-      <div class="container">
-        <div class="section-head">
-          <h2 data-i18n="about_title">نبذة عني</h2>
-        </div>
-        <div class="about-grid">
-          <div class="about-text">
-            <p data-i18n="about_p1">أعمل على بناء أنظمة إدارة الأعمال من الجهة الخلفية: نماذج بيانات واضحة، صلاحيات دقيقة، وتقارير جاهزة للطباعة.</p>
-            <p data-i18n="about_p2">أهتم بالتفاصيل التي تجعل النظام يُستخدم فعلاً: سلامة المخزون، تدقيق العمليات المالية، وواجهات تعمل بالعربية والإنجليزية من اليمين لليسار وبالعكس.</p>
-          </div>
-          <div class="skill-groups">
-            <div class="skill-group">
-              <h3 data-i18n="sk1">أنظمة ERP</h3>
-              <div class="pills"><span class="pill">Odoo 17 / 18</span><span class="pill">Python ORM</span><span class="pill">QWeb / XML</span><span class="pill">OWL JS</span></div>
-            </div>
-            <div class="skill-group">
-              <h3 data-i18n="sk2">الواجهات الخلفية</h3>
-              <div class="pills"><span class="pill">FastAPI</span><span class="pill">Java 17/21</span><span class="pill">Spring Boot</span><span class="pill">PostgreSQL</span><span class="pill">Docker</span></div>
-            </div>
-            <div class="skill-group">
-              <h3 data-i18n="sk3">البيانات والذكاء الاصطناعي</h3>
-              <div class="pills"><span class="pill">Pandas</span><span class="pill">PDFBox</span><span class="pill">Gemini Vision</span><span class="pill">Telegram Bot API</span></div>
-            </div>
-            <div class="skill-group">
-              <h3 data-i18n="sk4">الويب</h3>
-              <div class="pills"><span class="pill">HTML / CSS / JS</span><span class="pill">Bootstrap 5</span><span class="pill">RTL</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="services">
-      <div class="container">
-        <div class="section-head">
-          <h2 data-i18n="srv_title">ما أقدمه</h2>
-          <p data-i18n="srv_sub">مجالات أعمل فيها وأستطيع تسليمها من الفكرة حتى التشغيل.</p>
-        </div>
-        <div class="services-grid">
-          <article class="service-card">
-            <h3 data-i18n="srv1_title">وحدات Odoo المخصصة</h3>
-            <p data-i18n="srv1_desc">نماذج أعمال مخصصة، مخزون بنظام FEFO، ضبط القيود المحاسبية، صلاحيات حسب الدور، وفواتير PDF بتصميم دقيق.</p>
-            <div class="pills"><span class="pill">Odoo 17/18</span><span class="pill">QWeb</span><span class="pill">RBAC</span></div>
-          </article>
-          <article class="service-card">
-            <h3 data-i18n="srv2_title">أتمتة البيانات واستخراج PDF/Excel</h3>
-            <p data-i18n="srv2_desc">قراءة كشوف PDF متعددة الأعمدة، تنظيف البيانات، والتحقق منها، وإنتاج تقارير Excel/CSV دورية.</p>
-            <div class="pills"><span class="pill">Python</span><span class="pill">Pandas</span><span class="pill">ETL</span></div>
-          </article>
-          <article class="service-card">
-            <h3 data-i18n="srv3_title">OCR بالذكاء الاصطناعي وبوتات تيليجرام</h3>
-            <p data-i18n="srv3_desc">استخراج بيانات الإيصالات والتحويلات البنكية باستخدام Gemini Vision، وربطها ببوتات تيليجرام تفاعلية.</p>
-            <div class="pills"><span class="pill">Gemini Vision</span><span class="pill">Telegram</span><span class="pill">FastAPI</span></div>
-          </article>
-          <article class="service-card">
-            <h3 data-i18n="srv4_title">واجهات REST البرمجية</h3>
-            <p data-i18n="srv4_desc">خدمات سريعة وآمنة بمصادقة JWT، وتوثيق OpenAPI، وسجلات تدقيق مشفرة، ونشر عبر Docker وPostgreSQL.</p>
-            <div class="pills"><span class="pill">FastAPI</span><span class="pill">Spring Boot</span><span class="pill">JWT</span><span class="pill">Docker</span></div>
-          </article>
-          <article class="service-card">
-            <h3 data-i18n="srv5_title">مواقع ويب متجاوبة</h3>
-            <p data-i18n="srv5_desc">مواقع وصفحات هبوط سريعة تعمل على كل الأجهزة، بنسخ عربية وإنجليزية ودعم كامل للاتجاه من اليمين لليسار.</p>
-            <div class="pills"><span class="pill">HTML/CSS/JS</span><span class="pill">Bootstrap</span><span class="pill">RTL</span></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="portfolio">
-      <div class="container">
-        <div class="section-head">
-          <h2 data-i18n="port_title">أعمالي</h2>
-          <p data-i18n="port_sub">اضغط على الصورة لتكبيرها، أو افتح تفاصيل المشروع لرؤية بنيته وأهم ما أُنجز فيه.</p>
-        </div>
-        <div class="filter-bar" id="filterBar" role="group" aria-label="Filter">
-          <button type="button" class="filter-btn active" data-filter="all" id="fltAll"></button>
-          <button type="button" class="filter-btn" data-filter="odoo" data-i18n="flt_odoo">Odoo</button>
-          <button type="button" class="filter-btn" data-filter="web" data-i18n="flt_web">مواقع الويب</button>
-          <button type="button" class="filter-btn" data-filter="ai" data-i18n="flt_ai">البيانات والذكاء الاصطناعي</button>
-          <button type="button" class="filter-btn" data-filter="backend" data-i18n="flt_backend">الواجهات الخلفية</button>
-        </div>
-        <div class="projects-grid" id="projectsGrid"></div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="container">
-        <div class="section-head">
-          <h2 data-i18n="ct_title">لنتحدث عن مشروعك</h2>
-          <p data-i18n="ct_sub">اكتب لي نبذة عن فكرتك وسأرد عليك. الرسالة تُفتح مباشرة في واتساب.</p>
-        </div>
-        <div class="contact-box">
-          <form id="contactForm" novalidate>
-            <div class="form-group">
-              <label for="cName" data-i18n="ct_name">الاسم</label>
-              <input id="cName" class="form-control" type="text" autocomplete="name" />
-            </div>
-            <div class="form-group">
-              <label for="cMsg" data-i18n="ct_msg">تفاصيل المشروع</label>
-              <textarea id="cMsg" class="form-control" required></textarea>
-            </div>
-            <button type="submit" class="btn btn-wa" style="width:100%;" data-i18n="ct_send">أرسل عبر واتساب</button>
-            <p class="form-note" data-i18n="ct_note">لن يُرسل شيء إلا بعد أن تضغط إرسال داخل واتساب.</p>
-          </form>
-          <div class="contact-side">
-            <h3 data-i18n="ct_alt">أو تواصل مباشرة</h3>
-            <p data-i18n="ct_alt_p">البريد الإلكتروني مناسب للتفاصيل الطويلة والملفات.</p>
-            <a class="btn btn-outline" href="mailto:bahaeldin.bahaa@gmail.com"><span class="ltr">bahaeldin.bahaa@gmail.com</span></a>
-            <button type="button" class="btn btn-outline" id="copyEmail" data-i18n="ct_copy">انسخ البريد الإلكتروني</button>
-            <a class="btn btn-outline" href="https://linkedin.com/in/bahaeldin-osman-mohamed-5336b6378" target="_blank" rel="noopener">LinkedIn</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <span data-i18n="foot_copy">© 2026 بهاء الدين عثمان محمد</span>
-      <nav class="footer-links" aria-label="Social">
-        <a href="https://wa.me/249902642768" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="https://linkedin.com/in/bahaeldin-osman-mohamed-5336b6378" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/nice247" target="_blank" rel="noopener">GitHub</a>
-        <a href="mailto:bahaeldin.bahaa@gmail.com" data-i18n="foot_email">البريد</a>
-      </nav>
-    </div>
-  </footer>
-
-  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-card">
-      <button type="button" class="modal-close" id="closeModal" aria-label="Close">&times;</button>
-      <span class="project-cat" id="modalCat"></span>
-      <h2 id="modalTitle"></h2>
-      <p id="modalDesc" style="color:var(--soft);"></p>
-      <div class="modal-gallery" id="modalGallery"></div>
-      <h4 data-i18n="modal_arch">بنية النظام</h4>
-      <div class="arch-flow" id="modalArch"></div>
-      <h4 data-i18n="modal_high">أهم ما أُنجز</h4>
-      <ul id="modalList"></ul>
-      <div class="modal-actions" id="modalActions"></div>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
   </div>
+</header>
 
-  <div class="lightbox" id="lightbox"><img id="lightboxImg" src="" alt="" /></div>
-  <div class="toast" id="toast" role="status"></div>
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="hero-role" data-i18n="hero_role">مطوّر برمجيات: Odoo وPython وJava</p>
+        <h1 data-i18n="hero_title">أبني أنظمة ERP وواجهات برمجية تعمل بثقة في الإنتاج</h1>
+        <p class="lead" data-i18n="hero_sub">أنا بهاء الدين عثمان. أطوّر وحدات Odoo 17/18 المخصصة، وأتمتة البيانات بـ Python، وخدمات REST آمنة باستخدام FastAPI وSpring Boot، مع تكامل الذكاء الاصطناعي لقراءة المستندات.</p>
+        <div class="hero-cta">
+          <a class="btn btn-wa" href="https://wa.me/249902642768" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.3L2 22l4.8-1.2A11 11 0 1 0 20.5 3.5Zm-8.5 17a9 9 0 0 1-4.6-1.3l-.3-.2-2.8.7.8-2.7-.2-.3A9 9 0 1 1 12 20.500Zm5-6.700c-.3-.1-1.600-.8-1.900-.9s-.4-.1-.6.1-.7.9-.9 1.100-.3.200-.6.100a7.400 7.400 0 0 1-3.700-3.200c-.3-.5.300-.5.800-1.500a.5.500 0 0 0 0-.5l-.9-2c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.800 11.900 11.900 0 0 0 4.600 4.100c1.700.7 2.400.8 3.200.7a2.700 2.700 0 0 0 1.800-1.300 2.200 2.200 0 0 0 .2-1.300c-.1-.1-.3-.2-.6-.3Z"/></svg>
+            <span data-i18n="btn_whatsapp">راسلني على واتساب</span>
+          </a>
+          <a class="btn btn-outline" href="#portfolio" data-i18n="btn_work">شاهد أعمالي</a>
+        </div>
+      </div>
 
-  <script>
-    const WA_NUMBER = "249902642768";
-    const EMAIL = "bahaeldin.bahaa@gmail.com";
+      <aside class="profile-card" aria-labelledby="contactTitle">
+        <div class="profile-photo-wrap" id="profilePhotoWrap">
+          <img
+                  src="images/profile.jpg"
+                  alt="Bahaeldin Osman Mohamed / بهاء الدين عثمان محمد"
+                  class="profile-photo"
+                  width="132"
+                  height="132"
+                  fetchpriority="high"
+                  decoding="async"
+                  onerror="document.getElementById('profilePhotoWrap').style.display='none'"
+          />
+        </div>
+        <h2 id="contactTitle" data-i18n="card_title">طرق التواصل</h2>
+        <ul class="contact-list">
+          <li><a href="https://wa.me/249902642768" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.400 7.800L3 21l1.300-4.400A9 9 0 1 1 21 12Z"/></svg>
+            <span class="ltr">+249 90 264 2768</span></a></li>
+          <li><a href="mailto:bahaeldin.bahaa@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <span class="ltr">bahaeldin.bahaa@gmail.com</span></a></li>
+          <li><a href="https://linkedin.com/in/bahaeldin-osman-mohamed-5336b6378" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.500 3A1.800 1.800 0 1 0 4.500 6.600 1.800 1.800 0 0 0 4.500 3ZM3 8.500h3V21H3V8.500Zm5.500 0h2.900v1.700c.5-.9 1.600-1.900 3.400-1.900 3.400 0 4.200 2.200 4.200 5.200V21h-3v-6.700c0-1.600 0-3.400-2.100-3.400s-2.400 1.600-2.400 3.300V21h-3V8.500Z"/></svg>
+            <span>LinkedIn</span></a></li>
+          <li><a href="https://github.com/nice247" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.200 19.500c.5.100.7-.2.7-.5v-1.800c-2.800.6-3.400-1.200-3.400-1.200-.5-1.100-1.100-1.500-1.100-1.500-.9-.6.100-.6.100-.6 1 .1 1.500 1 1.500 1 .9 1.500 2.300 1.100 2.900.8.1-.7.4-1.100.6-1.400-2.200-.3-4.600-1.100-4.600-5 0-1.100.4-2 1-2.700-.1-.3-.5-1.300.1-2.700 0 0 .8-.3 2.700 1a9.300 9.300 0 0 1 5 0c1.900-1.300 2.700-1 2.700-1 .6 1.400.2 2.400.1 2.700.6.700 1 1.600 1 2.700 0 3.900-2.400 4.700-4.600 5 .4.300.7.900.7 1.900v2.800c0 .3.200.6.700.5A10 10 0 0 0 12 2Z"/></svg>
+            <span class="ltr">github.com/nice247</span></a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
 
-    const PROJECTS = [
-      {
-        id: "kser-erp", category: "odoo",
-        cat: { en: "Odoo 18 ERP & AI OCR", ar: "نظام Odoo 18 وOCR بالذكاء الاصطناعي" },
-        title: { en: "KSER Humanitarian ERP", ar: "KSER: نظام ERP للعمل الإنساني" },
-        summary: {
-          en: "Full-lifecycle Odoo 18 system with 20+ custom models, FEFO medical stock deductions, Gemini Vision OCR wizards, and offline-first PWA sync.",
-          ar: "نظام Odoo 18 متكامل بأكثر من 20 نموذجاً مخصصاً، وخصم مخزون طبي بنظام FEFO، ومعالجات OCR بـ Gemini Vision، ومزامنة PWA تعمل دون اتصال."
-        },
-        images: ["images/kser-erp.png", "images/kser-erp-2.png"],
-        stack: ["Odoo 18", "Python ORM", "Gemini Vision API", "OWL / IndexedDB", "RBAC (19 Rules)"],
-        arch: ["Field PWA / Web UI", "Python Transient Wizard", "Gemini Vision OCR", "FEFO Stock & Journal Governance"],
-        highlights: {
-          en: ["Clinic prescriptions create stock.picking deductions automatically using strict FEFO expiration logic.",
-               "Accounting governance blocks journal entries (account.move) that lack verified field tasks.",
-               "Immutable audit trail overriding ORM write/unlink, plus a 9-role RBAC matrix."],
-          ar: ["الوصفات الطبية تُنشئ خصومات المخزون (stock.picking) تلقائياً وفق منطق FEFO الصارم لتواريخ الصلاحية.",
-               "ضبط محاسبي يمنع القيود (account.move) التي لا تستند إلى مهام ميدانية موثقة.",
-               "سجل تدقيق غير قابل للتعديل عبر تجاوز write/unlink في ORM، مع مصفوفة صلاحيات من 9 أدوار."]
-        }
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="about_title">نبذة عني</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p data-i18n="about_p1">أعمل على بناء أنظمة إدارة الأعمال من الجهة الخلفية: نماذج بيانات واضحة، صلاحيات دقيقة، وتقارير جاهزة للطباعة.</p>
+          <p data-i18n="about_p2">أهتم بالتفاصيل التي تجعل النظام يُستخدم فعلاً: سلامة المخزون، تدقيق العمليات المالية، وواجهات تعمل بالعربية والإنجليزية من اليمين لليسار وبالعكس.</p>
+        </div>
+        <div class="skill-groups">
+          <div class="skill-group">
+            <h3 data-i18n="sk1">أنظمة ERP</h3>
+            <div class="pills"><span class="pill">Odoo 17 / 18</span><span class="pill">Python ORM</span><span class="pill">QWeb / XML</span><span class="pill">OWL JS</span></div>
+          </div>
+          <div class="skill-group">
+            <h3 data-i18n="sk2">الواجهات الخلفية</h3>
+            <div class="pills"><span class="pill">FastAPI</span><span class="pill">Java 17/21</span><span class="pill">Spring Boot</span><span class="pill">PostgreSQL</span><span class="pill">Docker</span></div>
+          </div>
+          <div class="skill-group">
+            <h3 data-i18n="sk3">البيانات والذكاء الاصطناعي</h3>
+            <div class="pills"><span class="pill">Pandas</span><span class="pill">PDFBox</span><span class="pill">Gemini Vision</span><span class="pill">Telegram Bot API</span></div>
+          </div>
+          <div class="skill-group">
+            <h3 data-i18n="sk4">الويب</h3>
+            <div class="pills"><span class="pill">HTML / CSS / JS</span><span class="pill">Bootstrap 5</span><span class="pill">RTL</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="srv_title">ما أقدمه</h2>
+        <p data-i18n="srv_sub">مجالات أعمل فيها وأستطيع تسليمها من الفكرة حتى التشغيل.</p>
+      </div>
+      <div class="services-grid">
+        <article class="service-card">
+          <h3 data-i18n="srv1_title">وحدات Odoo المخصصة</h3>
+          <p data-i18n="srv1_desc">نماذج أعمال مخصصة، مخزون بنظام FEFO، ضبط القيود المحاسبية، صلاحيات حسب الدور، وفواتير PDF بتصميم دقيق.</p>
+          <div class="pills"><span class="pill">Odoo 17/18</span><span class="pill">QWeb</span><span class="pill">RBAC</span></div>
+        </article>
+        <article class="service-card">
+          <h3 data-i18n="srv2_title">أتمتة البيانات واستخراج PDF/Excel</h3>
+          <p data-i18n="srv2_desc">قراءة كشوف PDF متعددة الأعمدة، تنظيف البيانات، والتحقق منها، وإنتاج تقارير Excel/CSV دورية.</p>
+          <div class="pills"><span class="pill">Python</span><span class="pill">Pandas</span><span class="pill">ETL</span></div>
+        </article>
+        <article class="service-card">
+          <h3 data-i18n="srv3_title">OCR بالذكاء الاصطناعي وبوتات تيليجرام</h3>
+          <p data-i18n="srv3_desc">استخراج بيانات الإيصالات والتحويلات البنكية باستخدام Gemini Vision، وربطها ببوتات تيليجرام تفاعلية.</p>
+          <div class="pills"><span class="pill">Gemini Vision</span><span class="pill">Telegram</span><span class="pill">FastAPI</span></div>
+        </article>
+        <article class="service-card">
+          <h3 data-i18n="srv4_title">واجهات REST البرمجية</h3>
+          <p data-i18n="srv4_desc">خدمات سريعة وآمنة بمصادقة JWT، وتوثيق OpenAPI، وسجلات تدقيق مشفرة، ونشر عبر Docker وPostgreSQL.</p>
+          <div class="pills"><span class="pill">FastAPI</span><span class="pill">Spring Boot</span><span class="pill">JWT</span><span class="pill">Docker</span></div>
+        </article>
+        <article class="service-card">
+          <h3 data-i18n="srv5_title">مواقع ويب متجاوبة</h3>
+          <p data-i18n="srv5_desc">مواقع وصفحات هبوط سريعة تعمل على كل الأجهزة، بنسخ عربية وإنجليزية ودعم كامل للاتجاه من اليمين لليسار.</p>
+          <div class="pills"><span class="pill">HTML/CSS/JS</span><span class="pill">Bootstrap</span><span class="pill">RTL</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="port_title">أعمالي</h2>
+        <p data-i18n="port_sub">اضغط على الصورة لتكبيرها، أو افتح تفاصيل المشروع لرؤية بنيته وأهم ما أُنجز فيه.</p>
+      </div>
+      <div class="filter-bar" id="filterBar" role="group" aria-label="Filter">
+        <button type="button" class="filter-btn active" data-filter="all" id="fltAll"></button>
+        <button type="button" class="filter-btn" data-filter="odoo" data-i18n="flt_odoo">Odoo</button>
+        <button type="button" class="filter-btn" data-filter="web" data-i18n="flt_web">مواقع الويب</button>
+        <button type="button" class="filter-btn" data-filter="ai" data-i18n="flt_ai">البيانات والذكاء الاصطناعي</button>
+        <button type="button" class="filter-btn" data-filter="backend" data-i18n="flt_backend">الواجهات الخلفية</button>
+      </div>
+      <div class="projects-grid" id="projectsGrid"></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="ct_title">لنتحدث عن مشروعك</h2>
+        <p data-i18n="ct_sub">اكتب لي نبذة عن فكرتك وسأرد عليك. الرسالة تُفتح مباشرة في واتساب.</p>
+      </div>
+      <div class="contact-box">
+        <form id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="cName" data-i18n="ct_name">الاسم</label>
+            <input id="cName" class="form-control" type="text" autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label for="cMsg" data-i18n="ct_msg">تفاصيل المشروع</label>
+            <textarea id="cMsg" class="form-control" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-wa" style="width:100%;" data-i18n="ct_send">أرسل عبر واتساب</button>
+          <p class="form-note" data-i18n="ct_note">لن يُرسل شيء إلا بعد أن تضغط إرسال داخل واتساب.</p>
+        </form>
+        <div class="contact-side">
+          <h3 data-i18n="ct_alt">أو تواصل مباشرة</h3>
+          <p data-i18n="ct_alt_p">البريد الإلكتروني مناسب للتفاصيل الطويلة والملفات.</p>
+          <a class="btn btn-outline" href="mailto:bahaeldin.bahaa@gmail.com"><span class="ltr">bahaeldin.bahaa@gmail.com</span></a>
+          <button type="button" class="btn btn-outline" id="copyEmail" data-i18n="ct_copy">انسخ البريد الإلكتروني</button>
+          <a class="btn btn-outline" href="https://linkedin.com/in/bahaeldin-osman-mohamed-5336b6378" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span data-i18n="foot_copy">© 2026 بهاء الدين عثمان محمد</span>
+    <nav class="footer-links" aria-label="Social">
+      <a href="https://wa.me/249902642768" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://linkedin.com/in/bahaeldin-osman-mohamed-5336b6378" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/nice247" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:bahaeldin.bahaa@gmail.com" data-i18n="foot_email">البريد</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <button type="button" class="modal-close" id="closeModal" aria-label="Close">&times;</button>
+    <span class="project-cat" id="modalCat"></span>
+    <h2 id="modalTitle"></h2>
+    <p id="modalDesc" style="color:var(--soft);"></p>
+    <div class="modal-gallery" id="modalGallery"></div>
+    <h4 data-i18n="modal_arch">بنية النظام</h4>
+    <div class="arch-flow" id="modalArch"></div>
+    <h4 data-i18n="modal_high">أهم ما أُنجز</h4>
+    <ul id="modalList"></ul>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox"><img id="lightboxImg" src="" alt="" /></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  const WA_NUMBER = "249902642768";
+  const EMAIL = "bahaeldin.bahaa@gmail.com";
+
+  const PROJECTS = [
+    {
+      id: "kser-erp", category: "odoo",
+      cat: { en: "Odoo 18 ERP & AI OCR", ar: "نظام Odoo 18 وOCR بالذكاء الاصطناعي" },
+      title: { en: "KSER Humanitarian ERP", ar: "KSER: نظام ERP للعمل الإنساني" },
+      summary: {
+        en: "Full-lifecycle Odoo 18 system with 20+ custom models, FEFO medical stock deductions, Gemini Vision OCR wizards, and offline-first PWA sync.",
+        ar: "نظام Odoo 18 متكامل بأكثر من 20 نموذجاً مخصصاً، وخصم مخزون طبي بنظام FEFO، ومعالجات OCR بـ Gemini Vision، ومزامنة PWA تعمل دون اتصال."
       },
-      {
-        id: "united-voices", category: "web",
-        cat: { en: "Live Multi-Page Web Platform", ar: "منصة ويب منشورة متعددة الصفحات" },
-        title: { en: "UN-ited Voices Organization Portal", ar: "بوابة منظمة UN-ited Voices" },
-        summary: {
-          en: "Live multi-page platform on Vercel with Academy & Courses, Programs, News/Blog, Media Gallery, instant EN/AR toggle, and WhatsApp integration.",
-          ar: "منصة منشورة على Vercel تضم الأكاديمية والدورات والبرامج والأخبار ومعرض الوسائط، مع تبديل فوري بين العربية والإنجليزية وربط واتساب."
-        },
-        images: ["images/united-voices.png"],
-        liveUrl: "https://united-voices-ps.vercel.app",
-        stack: ["Multi-Page Web", "Bilingual EN / AR (RTL)", "Vercel", "Responsive UI/UX", "WhatsApp CTA"],
-        arch: ["Responsive Navigation & Hero", "Courses & Blog Modules", "EN/AR Switcher", "Vercel Deployment"],
-        highlights: {
-          en: ["Complete institutional portal covering courses, programs, a news blog, and a video gallery.",
-               "Built-in switcher between English (LTR) and Arabic (RTL) layouts.",
-               "Floating WhatsApp button and clear call-to-action flows."],
-          ar: ["بوابة مؤسسية كاملة تشمل الدورات والبرامج ومدونة الأخبار ومعرض الفيديو.",
-               "مبدّل مدمج بين الإنجليزية (يسار لليمين) والعربية (يمين لليسار).",
-               "زر واتساب عائم ومسارات واضحة لدعوة الزائر إلى التواصل."]
-        }
-      },
-      {
-        id: "recon-ledger", category: "ai",
-        cat: { en: "Java 21 & PDF Extraction", ar: "Java 21 واستخراج PDF" },
-        title: { en: "Recon Ledger Reconciliation API", ar: "Recon Ledger: واجهة التسوية البنكية" },
-        summary: {
-          en: "Bank reconciliation engine parsing PDF, Excel, and CSV statements with two-tier fuzzy matching and SHA-256 audit chains.",
-          ar: "محرك تسوية بنكية يقرأ كشوف PDF وExcel وCSV، بمطابقة على مستويين وسلسلة تدقيق بتشفير SHA-256."
-        },
-        images: ["images/recon-ledger.png", "images/recon-ledger-2.png"],
-        stack: ["Java 21", "Spring Boot 4", "Apache PDFBox", "OpenAPI 3.1", "SHA-256 Audit"],
-        arch: ["PDF / Excel / CSV Upload", "Coordinate Table Extractor", "Exact & >=75% Fuzzy Matcher", "SHA-256 Immutable Ledger"],
-        highlights: {
-          en: ["Coordinate-based PDF table parser with dynamic column detection and bilingual RTL/LTR statements.",
-               "Two-tier matching: exact reference match plus fuzzy similarity of 75% or more.",
-               "Tamper-evident hash-chain audit log documented in OpenAPI 3.1 Swagger UI."],
-          ar: ["محلل جداول PDF يعتمد على الإحداثيات مع اكتشاف ديناميكي للأعمدة ودعم الكشوف العربية والإنجليزية.",
-               "مطابقة على مستويين: مطابقة المرجع تماماً، ثم تشابه تقريبي بنسبة 75% أو أكثر.",
-               "سجل تدقيق بسلسلة تجزئة يكشف أي تلاعب، موثق عبر Swagger UI وفق OpenAPI 3.1."]
-        }
-      },
-      {
-        id: "nile-dairy", category: "odoo",
-        cat: { en: "Odoo 17 Sales & Inventory", ar: "مبيعات ومخزون Odoo 17" },
-        title: { en: "Nile Dairy & Foods ERP", ar: "Nile Dairy & Foods ERP" },
-        summary: {
-          en: "Custom Odoo 17 module with multi-tier customer pricing, real-time expiration alerts, CSV HTTP endpoints, and immutable invoice archiving.",
-          ar: "وحدة Odoo 17 مخصصة لتسعير العملاء متعدد المستويات، وتنبيهات انتهاء الصلاحية الفورية، وتصدير CSV عبر HTTP، وأرشفة الفواتير غير القابلة للتعديل."
-        },
-        images: ["images/nile-dairy.png", "images/nile-dairy-2.png"],
-        stack: ["Odoo 17", "Python", "PostgreSQL", "QWeb PDF", "HTTP Controllers"],
-        arch: ["Multi-Tier POS / Orders", "Real-Time Expiry Tracker", "Immutable Invoice Sequence", "QWeb PDF & CSV Export"],
-        highlights: {
-          en: ["Expiration monitoring flags perishable batches (is_expired) in real time.",
-               "Sales archive generating sequential immutable invoice records (INV-XXXX).",
-               "Custom HTTP controllers for instant CSV export, plus 4 executive QWeb PDF reports."],
-          ar: ["مراقبة الصلاحية تُعلّم دفعات المنتجات القابلة للتلف (is_expired) فورياً.",
-               "أرشيف مبيعات يولّد سجلات فواتير متسلسلة غير قابلة للتعديل (INV-XXXX).",
-               "متحكمات HTTP مخصصة لتصدير CSV فورياً، مع 4 تقارير QWeb PDF إدارية."]
-        }
-      },
-      {
-        id: "daftar-altajir", category: "ai",
-        cat: { en: "FastAPI & Receipt OCR", ar: "FastAPI وOCR للإيصالات" },
-        title: { en: "Daftar Al-Tajir Merchant API", ar: "دفتر التاجر: واجهة برمجية للتجار" },
-        summary: {
-          en: "Python FastAPI backend with JWT phone/OTP authentication, receipt OCR verification, daily sales closing, and debt ledgers.",
-          ar: "واجهة FastAPI بمصادقة JWT عبر الهاتف وOTP، والتحقق من الإيصالات بالـ OCR، وإقفال المبيعات اليومي، ودفتر الديون."
-        },
-        images: ["images/daftar-altajir.png", "images/daftar-altajir-2.png"],
-        stack: ["Python FastAPI", "PostgreSQL", "JWT & OTP Auth", "OCR Receipt Parser", "OpenAPI 3.1"],
-        arch: ["JWT / OTP Auth Layer", "Receipt OCR Verification", "Daily Closing & Debt Ledger", "Backup Restore"],
-        highlights: {
-          en: ["Full auth suite: phone OTP verification, JWT refresh tokens, and role controls.",
-               "Dedicated OCR endpoints (/api/v1/ocr/extract and verify) that validate payment receipts.",
-               "Cycle summaries, customer debt tracking, and backup restoration endpoints."],
-          ar: ["نظام مصادقة كامل: تحقق OTP بالهاتف، ورموز تحديث JWT، وضبط الأدوار.",
-               "نقاط OCR مخصصة (/api/v1/ocr/extract وverify) للتحقق من إيصالات الدفع.",
-               "ملخصات الدورات المالية، ومتابعة ديون العملاء، ونقاط استعادة النسخ الاحتياطية."]
-        }
-      },
-      {
-        id: "smart-lms", category: "web",
-        cat: { en: "Full-Stack Web & RTL UI", ar: "ويب متكامل وواجهة RTL" },
-        title: { en: "Smart Library Web Portal", ar: "بوابة المكتبة الذكية" },
-        summary: {
-          en: "Full-stack Java 17 & Spring Boot 3 portal with a responsive Bootstrap 5 RTL interface, smart catalog search, delivery tracking, and JWT RBAC.",
-          ar: "بوابة متكاملة بـ Java 17 وSpring Boot 3 بواجهة Bootstrap 5 متجاوبة تدعم RTL، وبحث ذكي في الفهرس، وتتبع التوصيل، وصلاحيات JWT."
-        },
-        images: ["images/smart-lms.png"],
-        stack: ["Java 17", "Spring Boot 3", "Thymeleaf", "RTL Bootstrap 5", "PostgreSQL"],
-        arch: ["Responsive Web UI", "Spring Security RBAC", "54 REST/MVC Endpoints", "PostgreSQL Persistence"],
-        highlights: {
-          en: ["Native Right-to-Left responsive Bootstrap 5 layouts.",
-               "Dual-mode JWT authentication: HTTP-only cookies and Authorization headers.",
-               "Automatic overdue fine calculation, home-delivery tracking, and acquisition workflows."],
-          ar: ["تخطيطات Bootstrap 5 متجاوبة تدعم الاتجاه من اليمين لليسار أصلاً.",
-               "مصادقة JWT مزدوجة: عبر ملفات تعريف ارتباط HTTP-only أو ترويسة Authorization.",
-               "حساب غرامات التأخير تلقائياً، وتتبع التوصيل المنزلي، ومسارات اقتناء الكتب."]
-        }
-      },
-      {
-        id: "elms", category: "backend",
-        cat: { en: "Async Python & Docker", ar: "Python غير المتزامن وDocker" },
-        title: { en: "ELMS Enterprise Catalog API", ar: "ELMS: واجهة الفهرس المؤسسي" },
-        summary: {
-          en: "Asynchronous FastAPI & SQLAlchemy backend using PostgreSQL row-level locking to prevent race conditions in concurrent reservations.",
-          ar: "واجهة FastAPI وSQLAlchemy غير متزامنة تستخدم قفل الصفوف في PostgreSQL لمنع تعارض الحجوزات المتزامنة."
-        },
-        images: ["images/elms.png"],
-        stack: ["FastAPI Async", "SQLAlchemy", "PostgreSQL Locking", "Docker Compose", "Excel/PDF Export"],
-        arch: ["Async FastAPI Router", "PostgreSQL Row Locking", "Automated Fine Engine", "Docker Compose Stack"],
-        highlights: {
-          en: ["Row-level locking keeps data consistent under high-concurrency circulation.",
-               "Excel and PDF report generation, backed by 12 automated integration tests.",
-               "Containerized with Docker Compose for single-command reproducible deployment."],
-          ar: ["قفل الصفوف يحافظ على اتساق البيانات تحت ضغط الاستعارات المتزامنة.",
-               "توليد تقارير Excel وPDF مدعوم بـ 12 اختبار تكامل آلي.",
-               "حزمة Docker Compose تتيح النشر المتكرر بأمر واحد."]
-        }
+      images: ["images/kser-erp.png", "images/kser-erp-2.png"],
+      stack: ["Odoo 18", "Python ORM", "Gemini Vision API", "OWL / IndexedDB", "RBAC (19 Rules)"],
+      arch: ["Field PWA / Web UI", "Python Transient Wizard", "Gemini Vision OCR", "FEFO Stock & Journal Governance"],
+      highlights: {
+        en: ["Clinic prescriptions create stock.picking deductions automatically using strict FEFO expiration logic.",
+          "Accounting governance blocks journal entries (account.move) that lack verified field tasks.",
+          "Immutable audit trail overriding ORM write/unlink, plus a 9-role RBAC matrix."],
+        ar: ["الوصفات الطبية تُنشئ خصومات المخزون (stock.picking) تلقائياً وفق منطق FEFO الصارم لتواريخ الصلاحية.",
+          "ضبط محاسبي يمنع القيود (account.move) التي لا تستند إلى مهام ميدانية موثقة.",
+          "سجل تدقيق غير قابل للتعديل عبر تجاوز write/unlink في ORM، مع مصفوفة صلاحيات من 9 أدوار."]
       }
-    ];
-
-    const I18N = {
-      ar: {
-        brand: "بهاء الدين عثمان", nav_about: "نبذة", nav_services: "ما أقدمه", nav_portfolio: "أعمالي", nav_contact: "تواصل معي",
-        hero_role: "مطوّر برمجيات: Odoo وPython وJava",
-        hero_title: "أبني أنظمة ERP وواجهات برمجية تعمل بثقة في الإنتاج",
-        hero_sub: "أنا بهاء الدين عثمان محمد. أطوّر وحدات Odoo 17/18 المخصصة، وأتمتة البيانات بـ Python، وخدمات REST آمنة باستخدام FastAPI وSpring Boot، مع تكامل الذكاء الاصطناعي لقراءة المستندات.",
-        btn_whatsapp: "راسلني على واتساب", btn_work: "شاهد أعمالي", card_title: "طرق التواصل",
-        about_title: "نبذة عني",
-        about_p1: "أعمل على بناء أنظمة إدارة الأعمال من الجهة الخلفية: نماذج بيانات واضحة، صلاحيات دقيقة، وتقارير جاهزة للطباعة.",
-        about_p2: "أهتم بالتفاصيل التي تجعل النظام يُستخدم فعلاً: سلامة المخزون، تدقيق العمليات المالية، وواجهات تعمل بالعربية والإنجليزية من اليمين لليسار وبالعكس.",
-        sk1: "أنظمة ERP", sk2: "الواجهات الخلفية", sk3: "البيانات والذكاء الاصطناعي", sk4: "الويب",
-        srv_title: "ما أقدمه", srv_sub: "مجالات أعمل فيها وأستطيع تسليمها من الفكرة حتى التشغيل.",
-        srv1_title: "وحدات Odoo المخصصة", srv1_desc: "نماذج أعمال مخصصة، مخزون بنظام FEFO، ضبط القيود المحاسبية، صلاحيات حسب الدور، وفواتير PDF بتصميم دقيق.",
-        srv2_title: "أتمتة البيانات واستخراج PDF/Excel", srv2_desc: "قراءة كشوف PDF متعددة الأعمدة، تنظيف البيانات، والتحقق منها، وإنتاج تقارير Excel/CSV دورية.",
-        srv3_title: "OCR بالذكاء الاصطناعي وبوتات تيليجرام", srv3_desc: "استخراج بيانات الإيصالات والتحويلات البنكية باستخدام Gemini Vision، وربطها ببوتات تيليجرام تفاعلية.",
-        srv4_title: "واجهات REST البرمجية", srv4_desc: "خدمات سريعة وآمنة بمصادقة JWT، وتوثيق OpenAPI، وسجلات تدقيق مشفرة، ونشر عبر Docker وPostgreSQL.",
-        srv5_title: "مواقع ويب متجاوبة", srv5_desc: "مواقع وصفحات هبوط سريعة تعمل على كل الأجهزة، بنسخ عربية وإنجليزية ودعم كامل للاتجاه من اليمين لليسار.",
-        port_title: "أعمالي", port_sub: "اضغط على الصورة لتكبيرها، أو افتح تفاصيل المشروع لرؤية بنيته وأهم ما أُنجز فيه.",
-        flt_all: "الكل", flt_odoo: "Odoo", flt_web: "مواقع الويب", flt_ai: "البيانات والذكاء الاصطناعي", flt_backend: "الواجهات الخلفية",
-        ct_title: "لنتحدث عن مشروعك", ct_sub: "اكتب لي نبذة عن فكرتك وسأرد عليك. الرسالة تُفتح مباشرة في واتساب.",
-        ct_name: "الاسم", ct_msg: "تفاصيل المشروع", ct_send: "أرسل عبر واتساب", ct_note: "لن يُرسل شيء إلا بعد أن تضغط إرسال داخل واتساب.",
-        ct_alt: "أو تواصل مباشرة", ct_alt_p: "البريد الإلكتروني مناسب للتفاصيل الطويلة والملفات.", ct_copy: "انسخ البريد الإلكتروني",
-        foot_copy: "© 2026 بهاء الدين عثمان محمد", foot_email: "البريد",
-        modal_arch: "بنية النظام", modal_high: "أهم ما أُنجز",
-        btn_inspect: "تفاصيل المشروع", btn_live: "زيارة الموقع", zoom: "تكبير الصورة",
-        msg_hello: "مرحباً بهاء الدين، أنا", msg_empty: "اكتب تفاصيل مشروعك أولاً.", copied: "تم نسخ البريد الإلكتروني",
-        wa_default: "مرحباً، أود التحدث معك بخصوص مشروع."
+    },
+    {
+      id: "united-voices", category: "web",
+      cat: { en: "Live Multi-Page Web Platform", ar: "منصة ويب منشورة متعددة الصفحات" },
+      title: { en: "UN-ited Voices Organization Portal", ar: "بوابة منظمة UN-ited Voices" },
+      summary: {
+        en: "Live multi-page platform on Vercel with Academy & Courses, Programs, News/Blog, Media Gallery, instant EN/AR toggle, and WhatsApp integration.",
+        ar: "منصة منشورة على Vercel تضم الأكاديمية والدورات والبرامج والأخبار ومعرض الوسائط، مع تبديل فوري بين العربية والإنجليزية وربط واتساب."
       },
-      en: {
-        brand: "Bahaeldin Osman", nav_about: "About", nav_services: "Services", nav_portfolio: "Work", nav_contact: "Contact",
-        hero_role: "Software developer: Odoo, Python and Java",
-        hero_title: "I build ERP systems and APIs that hold up in production",
-        hero_sub: "I'm Bahaeldin Osman Mohamed. I develop custom Odoo 17/18 modules, automate data with Python, and build secure REST services with FastAPI and Spring Boot, with AI integration for reading documents.",
-        btn_whatsapp: "Message me on WhatsApp", btn_work: "See my work", card_title: "Get in touch",
-        about_title: "About me",
-        about_p1: "I build the backend of business systems: clear data models, precise permissions, and print-ready reports.",
-        about_p2: "I care about the details that make a system usable: stock integrity, auditable finances, and interfaces that work in both Arabic (RTL) and English (LTR).",
-        sk1: "ERP systems", sk2: "Backend", sk3: "Data & AI", sk4: "Web",
-        srv_title: "What I do", srv_sub: "Areas I work in and can deliver from idea to deployment.",
-        srv1_title: "Custom Odoo modules", srv1_desc: "Custom business models, FEFO inventory, accounting journal governance, role-based access, and pixel-accurate PDF invoices.",
-        srv2_title: "Data automation & PDF/Excel extraction", srv2_desc: "Parsing multi-column PDF statements, cleaning and validating datasets, and producing scheduled Excel/CSV reports.",
-        srv3_title: "AI OCR & Telegram bots", srv3_desc: "Extracting data from receipts and bank transfers with Gemini Vision, connected to interactive Telegram bots.",
-        srv4_title: "REST APIs", srv4_desc: "Fast, secure services with JWT authentication, OpenAPI docs, cryptographic audit logs, and Docker/PostgreSQL deployment.",
-        srv5_title: "Responsive websites", srv5_desc: "Fast sites and landing pages for every device, in Arabic and English with full RTL support.",
-        port_title: "Selected work", port_sub: "Tap an image to enlarge it, or open a project to see its architecture and key deliverables.",
-        flt_all: "All", flt_odoo: "Odoo", flt_web: "Websites", flt_ai: "Data & AI", flt_backend: "Backend",
-        ct_title: "Let's talk about your project", ct_sub: "Tell me about your idea and I'll reply. The message opens directly in WhatsApp.",
-        ct_name: "Name", ct_msg: "Project details", ct_send: "Send via WhatsApp", ct_note: "Nothing is sent until you press send inside WhatsApp.",
-        ct_alt: "Or reach me directly", ct_alt_p: "Email works best for long details and files.", ct_copy: "Copy email address",
-        foot_copy: "© 2026 Bahaeldin Osman Mohamed", foot_email: "Email",
-        modal_arch: "System architecture", modal_high: "Key deliverables",
-        btn_inspect: "Project details", btn_live: "Visit live site", zoom: "Enlarge image",
-        msg_hello: "Hello Bahaeldin, I'm", msg_empty: "Please describe your project first.", copied: "Email address copied",
-        wa_default: "Hello, I'd like to talk about a project."
+      images: ["images/united-voices.png"],
+      liveUrl: "https://united-voices-ps.vercel.app",
+      stack: ["Multi-Page Web", "Bilingual EN / AR (RTL)", "Vercel", "Responsive UI/UX", "WhatsApp CTA"],
+      arch: ["Responsive Navigation & Hero", "Courses & Blog Modules", "EN/AR Switcher", "Vercel Deployment"],
+      highlights: {
+        en: ["Complete institutional portal covering courses, programs, a news blog, and a video gallery.",
+          "Built-in switcher between English (LTR) and Arabic (RTL) layouts.",
+          "Floating WhatsApp button and clear call-to-action flows."],
+        ar: ["بوابة مؤسسية كاملة تشمل الدورات والبرامج ومدونة الأخبار ومعرض الفيديو.",
+          "مبدّل مدمج بين الإنجليزية (يسار لليمين) والعربية (يمين لليسار).",
+          "زر واتساب عائم ومسارات واضحة لدعوة الزائر إلى التواصل."]
       }
-    };
+    },
+    {
+      id: "recon-ledger", category: "ai",
+      cat: { en: "Java 21 & PDF Extraction", ar: "Java 21 واستخراج PDF" },
+      title: { en: "Recon Ledger Reconciliation API", ar: "Recon Ledger: واجهة التسوية البنكية" },
+      summary: {
+        en: "Bank reconciliation engine parsing PDF, Excel, and CSV statements with two-tier fuzzy matching and SHA-256 audit chains.",
+        ar: "محرك تسوية بنكية يقرأ كشوف PDF وExcel وCSV، بمطابقة على مستويين وسلسلة تدقيق بتشفير SHA-256."
+      },
+      images: ["images/recon-ledger.png", "images/recon-ledger-2.png"],
+      stack: ["Java 21", "Spring Boot 4", "Apache PDFBox", "OpenAPI 3.1", "SHA-256 Audit"],
+      arch: ["PDF / Excel / CSV Upload", "Coordinate Table Extractor", "Exact & >=75% Fuzzy Matcher", "SHA-256 Immutable Ledger"],
+      highlights: {
+        en: ["Coordinate-based PDF table parser with dynamic column detection and bilingual RTL/LTR statements.",
+          "Two-tier matching: exact reference match plus fuzzy similarity of 75% or more.",
+          "Tamper-evident hash-chain audit log documented in OpenAPI 3.1 Swagger UI."],
+        ar: ["محلل جداول PDF يعتمد على الإحداثيات مع اكتشاف ديناميكي للأعمدة ودعم الكشوف العربية والإنجليزية.",
+          "مطابقة على مستويين: مطابقة المرجع تماماً، ثم تشابه تقريبي بنسبة 75% أو أكثر.",
+          "سجل تدقيق بسلسلة تجزئة يكشف أي تلاعب، موثق عبر Swagger UI وفق OpenAPI 3.1."]
+      }
+    },
+    {
+      id: "nile-dairy", category: "odoo",
+      cat: { en: "Odoo 17 Sales & Inventory", ar: "مبيعات ومخزون Odoo 17" },
+      title: { en: "Nile Dairy & Foods ERP", ar: "Nile Dairy & Foods ERP" },
+      summary: {
+        en: "Custom Odoo 17 module with multi-tier customer pricing, real-time expiration alerts, CSV HTTP endpoints, and immutable invoice archiving.",
+        ar: "وحدة Odoo 17 مخصصة لتسعير العملاء متعدد المستويات، وتنبيهات انتهاء الصلاحية الفورية، وتصدير CSV عبر HTTP، وأرشفة الفواتير غير القابلة للتعديل."
+      },
+      images: ["images/nile-dairy.png", "images/nile-dairy-2.png"],
+      stack: ["Odoo 17", "Python", "PostgreSQL", "QWeb PDF", "HTTP Controllers"],
+      arch: ["Multi-Tier POS / Orders", "Real-Time Expiry Tracker", "Immutable Invoice Sequence", "QWeb PDF & CSV Export"],
+      highlights: {
+        en: ["Expiration monitoring flags perishable batches (is_expired) in real time.",
+          "Sales archive generating sequential immutable invoice records (INV-XXXX).",
+          "Custom HTTP controllers for instant CSV export, plus 4 executive QWeb PDF reports."],
+        ar: ["مراقبة الصلاحية تُعلّم دفعات المنتجات القابلة للتلف (is_expired) فورياً.",
+          "أرشيف مبيعات يولّد سجلات فواتير متسلسلة غير قابلة للتعديل (INV-XXXX).",
+          "متحكمات HTTP مخصصة لتصدير CSV فورياً، مع 4 تقارير QWeb PDF إدارية."]
+      }
+    },
+    {
+      id: "daftar-altajir", category: "ai",
+      cat: { en: "FastAPI & Receipt OCR", ar: "FastAPI وOCR للإيصالات" },
+      title: { en: "Daftar Al-Tajir Merchant API", ar: "دفتر التاجر: واجهة برمجية للتجار" },
+      summary: {
+        en: "Python FastAPI backend with JWT phone/OTP authentication, receipt OCR verification, daily sales closing, and debt ledgers.",
+        ar: "واجهة FastAPI بمصادقة JWT عبر الهاتف وOTP، والتحقق من الإيصالات بالـ OCR، وإقفال المبيعات اليومي، ودفتر الديون."
+      },
+      images: ["images/daftar-altajir.png", "images/daftar-altajir-2.png"],
+      stack: ["Python FastAPI", "PostgreSQL", "JWT & OTP Auth", "OCR Receipt Parser", "OpenAPI 3.1"],
+      arch: ["JWT / OTP Auth Layer", "Receipt OCR Verification", "Daily Closing & Debt Ledger", "Backup Restore"],
+      highlights: {
+        en: ["Full auth suite: phone OTP verification, JWT refresh tokens, and role controls.",
+          "Dedicated OCR endpoints (/api/v1/ocr/extract and verify) that validate payment receipts.",
+          "Cycle summaries, customer debt tracking, and backup restoration endpoints."],
+        ar: ["نظام مصادقة كامل: تحقق OTP بالهاتف، ورموز تحديث JWT، وضبط الأدوار.",
+          "نقاط OCR مخصصة (/api/v1/ocr/extract وverify) للتحقق من إيصالات الدفع.",
+          "ملخصات الدورات المالية، ومتابعة ديون العملاء، ونقاط استعادة النسخ الاحتياطية."]
+      }
+    },
+    {
+      id: "smart-lms", category: "web",
+      cat: { en: "Full-Stack Web & RTL UI", ar: "ويب متكامل وواجهة RTL" },
+      title: { en: "Smart Library Web Portal", ar: "بوابة المكتبة الذكية" },
+      summary: {
+        en: "Full-stack Java 17 & Spring Boot 3 portal with a responsive Bootstrap 5 RTL interface, smart catalog search, delivery tracking, and JWT RBAC.",
+        ar: "بوابة متكاملة بـ Java 17 وSpring Boot 3 بواجهة Bootstrap 5 متجاوبة تدعم RTL، وبحث ذكي في الفهرس، وتتبع التوصيل، وصلاحيات JWT."
+      },
+      images: ["images/smart-lms.png"],
+      stack: ["Java 17", "Spring Boot 3", "Thymeleaf", "RTL Bootstrap 5", "PostgreSQL"],
+      arch: ["Responsive Web UI", "Spring Security RBAC", "54 REST/MVC Endpoints", "PostgreSQL Persistence"],
+      highlights: {
+        en: ["Native Right-to-Left responsive Bootstrap 5 layouts.",
+          "Dual-mode JWT authentication: HTTP-only cookies and Authorization headers.",
+          "Automatic overdue fine calculation, home-delivery tracking, and acquisition workflows."],
+        ar: ["تخطيطات Bootstrap 5 متجاوبة تدعم الاتجاه من اليمين لليسار أصلاً.",
+          "مصادقة JWT مزدوجة: عبر ملفات تعريف ارتباط HTTP-only أو ترويسة Authorization.",
+          "حساب غرامات التأخير تلقائياً، وتتبع التوصيل المنزلي، ومسارات اقتناء الكتب."]
+      }
+    },
+    {
+      id: "elms", category: "backend",
+      cat: { en: "Async Python & Docker", ar: "Python غير المتزامن وDocker" },
+      title: { en: "ELMS Enterprise Catalog API", ar: "ELMS: واجهة الفهرس المؤسسي" },
+      summary: {
+        en: "Asynchronous FastAPI & SQLAlchemy backend using PostgreSQL row-level locking to prevent race conditions in concurrent reservations.",
+        ar: "واجهة FastAPI وSQLAlchemy غير متزامنة تستخدم قفل الصفوف في PostgreSQL لمنع تعارض الحجوزات المتزامنة."
+      },
+      images: ["images/elms.png"],
+      stack: ["FastAPI Async", "SQLAlchemy", "PostgreSQL Locking", "Docker Compose", "Excel/PDF Export"],
+      arch: ["Async FastAPI Router", "PostgreSQL Row Locking", "Automated Fine Engine", "Docker Compose Stack"],
+      highlights: {
+        en: ["Row-level locking keeps data consistent under high-concurrency circulation.",
+          "Excel and PDF report generation, backed by 12 automated integration tests.",
+          "Containerized with Docker Compose for single-command reproducible deployment."],
+        ar: ["قفل الصفوف يحافظ على اتساق البيانات تحت ضغط الاستعارات المتزامنة.",
+          "توليد تقارير Excel وPDF مدعوم بـ 12 اختبار تكامل آلي.",
+          "حزمة Docker Compose تتيح النشر المتكرر بأمر واحد."]
+      }
+    }
+  ];
 
-    let lang = "ar";
-    let filter = "all";
-    const $ = (id) => document.getElementById(id);
-    const grid = $("projectsGrid");
-    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const I18N = {
+    ar: {
+      skip: "تخطَّ إلى المحتوى",
+      brand: "بهاء الدين عثمان", nav_about: "نبذة", nav_services: "ما أقدمه", nav_portfolio: "أعمالي", nav_contact: "تواصل معي",
+      hero_role: "مطوّر برمجيات: Odoo وPython وJava",
+      hero_title: "أبني أنظمة ERP وواجهات برمجية تعمل بثقة في الإنتاج",
+      hero_sub: "أنا بهاء الدين عثمان محمد. أطوّر وحدات Odoo 17/18 المخصصة، وأتمتة البيانات بـ Python، وخدمات REST آمنة باستخدام FastAPI وSpring Boot، مع تكامل الذكاء الاصطناعي لقراءة المستندات.",
+      btn_whatsapp: "راسلني على واتساب", btn_work: "شاهد أعمالي", card_title: "طرق التواصل",
+      about_title: "نبذة عني",
+      about_p1: "أعمل على بناء أنظمة إدارة الأعمال من الجهة الخلفية: نماذج بيانات واضحة، صلاحيات دقيقة، وتقارير جاهزة للطباعة.",
+      about_p2: "أهتم بالتفاصيل التي تجعل النظام يُستخدم فعلاً: سلامة المخزون، تدقيق العمليات المالية، وواجهات تعمل بالعربية والإنجليزية من اليمين لليسار وبالعكس.",
+      sk1: "أنظمة ERP", sk2: "الواجهات الخلفية", sk3: "البيانات والذكاء الاصطناعي", sk4: "الويب",
+      srv_title: "ما أقدمه", srv_sub: "مجالات أعمل فيها وأستطيع تسليمها من الفكرة حتى التشغيل.",
+      srv1_title: "وحدات Odoo المخصصة", srv1_desc: "نماذج أعمال مخصصة، مخزون بنظام FEFO، ضبط القيود المحاسبية، صلاحيات حسب الدور، وفواتير PDF بتصميم دقيق.",
+      srv2_title: "أتمتة البيانات واستخراج PDF/Excel", srv2_desc: "قراءة كشوف PDF متعددة الأعمدة، تنظيف البيانات، والتحقق منها، وإنتاج تقارير Excel/CSV دورية.",
+      srv3_title: "OCR بالذكاء الاصطناعي وبوتات تيليجرام", srv3_desc: "استخراج بيانات الإيصالات والتحويلات البنكية باستخدام Gemini Vision، وربطها ببوتات تيليجرام تفاعلية.",
+      srv4_title: "واجهات REST البرمجية", srv4_desc: "خدمات سريعة وآمنة بمصادقة JWT، وتوثيق OpenAPI، وسجلات تدقيق مشفرة، ونشر عبر Docker وPostgreSQL.",
+      srv5_title: "مواقع ويب متجاوبة", srv5_desc: "مواقع وصفحات هبوط سريعة تعمل على كل الأجهزة، بنسخ عربية وإنجليزية ودعم كامل للاتجاه من اليمين لليسار.",
+      port_title: "أعمالي", port_sub: "اضغط على الصورة لتكبيرها، أو افتح تفاصيل المشروع لرؤية بنيته وأهم ما أُنجز فيه.",
+      flt_all: "الكل", flt_odoo: "Odoo", flt_web: "مواقع الويب", flt_ai: "البيانات والذكاء الاصطناعي", flt_backend: "الواجهات الخلفية",
+      ct_title: "لنتحدث عن مشروعك", ct_sub: "اكتب لي نبذة عن فكرتك وسأرد عليك. الرسالة تُفتح مباشرة في واتساب.",
+      ct_name: "الاسم", ct_msg: "تفاصيل المشروع", ct_send: "أرسل عبر واتساب", ct_note: "لن يُرسل شيء إلا بعد أن تضغط إرسال داخل واتساب.",
+      ct_alt: "أو تواصل مباشرة", ct_alt_p: "البريد الإلكتروني مناسب للتفاصيل الطويلة والملفات.", ct_copy: "انسخ البريد الإلكتروني",
+      foot_copy: "© 2026 بهاء الدين عثمان محمد", foot_email: "البريد",
+      modal_arch: "بنية النظام", modal_high: "أهم ما أُنجز",
+      btn_inspect: "تفاصيل المشروع", btn_live: "زيارة الموقع", zoom: "تكبير الصورة",
+      msg_hello: "مرحباً بهاء الدين، أنا", msg_empty: "اكتب تفاصيل مشروعك أولاً.", copied: "تم نسخ البريد الإلكتروني",
+      wa_default: "مرحباً، أود التحدث معك بخصوص مشروع."
+    },
+    en: {
+      skip: "Skip to content",
+      brand: "Bahaeldin Osman", nav_about: "About", nav_services: "Services", nav_portfolio: "Work", nav_contact: "Contact",
+      hero_role: "Software developer: Odoo, Python and Java",
+      hero_title: "I build ERP systems and APIs that hold up in production",
+      hero_sub: "I'm Bahaeldin Osman Mohamed. I develop custom Odoo 17/18 modules, automate data with Python, and build secure REST services with FastAPI and Spring Boot, with AI integration for reading documents.",
+      btn_whatsapp: "Message me on WhatsApp", btn_work: "See my work", card_title: "Get in touch",
+      about_title: "About me",
+      about_p1: "I build the backend of business systems: clear data models, precise permissions, and print-ready reports.",
+      about_p2: "I care about the details that make a system usable: stock integrity, auditable finances, and interfaces that work in both Arabic (RTL) and English (LTR).",
+      sk1: "ERP systems", sk2: "Backend", sk3: "Data & AI", sk4: "Web",
+      srv_title: "What I do", srv_sub: "Areas I work in and can deliver from idea to deployment.",
+      srv1_title: "Custom Odoo modules", srv1_desc: "Custom business models, FEFO inventory, accounting journal governance, role-based access, and pixel-accurate PDF invoices.",
+      srv2_title: "Data automation & PDF/Excel extraction", srv2_desc: "Parsing multi-column PDF statements, cleaning and validating datasets, and producing scheduled Excel/CSV reports.",
+      srv3_title: "AI OCR & Telegram bots", srv3_desc: "Extracting data from receipts and bank transfers with Gemini Vision, connected to interactive Telegram bots.",
+      srv4_title: "REST APIs", srv4_desc: "Fast, secure services with JWT authentication, OpenAPI docs, cryptographic audit logs, and Docker/PostgreSQL deployment.",
+      srv5_title: "Responsive websites", srv5_desc: "Fast sites and landing pages for every device, in Arabic and English with full RTL support.",
+      port_title: "Selected work", port_sub: "Tap an image to enlarge it, or open a project to see its architecture and key deliverables.",
+      flt_all: "All", flt_odoo: "Odoo", flt_web: "Websites", flt_ai: "Data & AI", flt_backend: "Backend",
+      ct_title: "Let's talk about your project", ct_sub: "Tell me about your idea and I'll reply. The message opens directly in WhatsApp.",
+      ct_name: "Name", ct_msg: "Project details", ct_send: "Send via WhatsApp", ct_note: "Nothing is sent until you press send inside WhatsApp.",
+      ct_alt: "Or reach me directly", ct_alt_p: "Email works best for long details and files.", ct_copy: "Copy email address",
+      foot_copy: "© 2026 Bahaeldin Osman Mohamed", foot_email: "Email",
+      modal_arch: "System architecture", modal_high: "Key deliverables",
+      btn_inspect: "Project details", btn_live: "Visit live site", zoom: "Enlarge image",
+      msg_hello: "Hello Bahaeldin, I'm", msg_empty: "Please describe your project first.", copied: "Email address copied",
+      wa_default: "Hello, I'd like to talk about a project."
+    }
+  };
 
-    function renderProjects() {
-      const list = filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
-      const t = I18N[lang];
-      grid.innerHTML = list.map((p) => `
+  let lang = "ar";
+  let filter = "all";
+  const $ = (id) => document.getElementById(id);
+  const grid = $("projectsGrid");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function renderProjects() {
+    const list = filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
+    const t = I18N[lang];
+    grid.innerHTML = list.map((p) => `
         <article class="project-card">
           <button type="button" class="shot" data-zoom="${esc(p.images[0])}" aria-label="${esc(t.zoom)}: ${esc(p.title[lang])}">
-            <img src="${esc(p.images[0])}" alt="${esc(p.title[lang])}" loading="lazy" />
+            <img src="${esc(p.images[0])}" alt="${esc(p.title[lang])}" loading="lazy" decoding="async" />
             <span class="fallback"><strong>${esc(p.title[lang])}</strong><span>${esc(p.arch.join(" > "))}</span></span>
           </button>
           <div class="project-body">
@@ -705,122 +812,122 @@
             </div>
           </div>
         </article>`).join("");
-      grid.querySelectorAll(".shot img").forEach((img) => {
-        const mark = () => img.parentElement.classList.add("missing");
-        img.addEventListener("error", mark);
-        if (img.complete && img.naturalWidth === 0) mark();
-      });
-    }
-
-    function applyLanguage(l) {
-      lang = l;
-      const t = I18N[l];
-      document.documentElement.lang = l;
-      document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
-      document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === l));
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const k = el.dataset.i18n;
-        if (t[k] !== undefined) el.textContent = t[k];
-      });
-      $("fltAll").textContent = `${t.flt_all} (${PROJECTS.length})`;
-      document.title = l === "ar"
-        ? "بهاء الدين عثمان محمد | مطوّر Odoo وPython وأنظمة الواجهات الخلفية"
-        : "Bahaeldin Osman Mohamed | Odoo, Python & Backend Developer";
-      try { localStorage.setItem("lang", l); } catch (e) {}
-      renderProjects();
-      if (activeProject) fillModal(activeProject);
-    }
-
-    // Language init: saved choice, else browser language, else Arabic
-    let initial = "ar";
-    try {
-      const saved = localStorage.getItem("lang");
-      if (saved === "ar" || saved === "en") initial = saved;
-      else if (navigator.language && !navigator.language.toLowerCase().startsWith("ar")) initial = "en";
-    } catch (e) {}
-
-    document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => applyLanguage(b.dataset.lang)));
-
-    document.querySelectorAll(".filter-btn").forEach((b) => b.addEventListener("click", () => {
-      document.querySelectorAll(".filter-btn").forEach((x) => x.classList.remove("active"));
-      b.classList.add("active");
-      filter = b.dataset.filter;
-      renderProjects();
-    }));
-
-    // Mobile menu
-    const menuBtn = $("menuBtn"), navLinks = $("navLinks");
-    function setMenu(open) { navLinks.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", String(open)); }
-    menuBtn.addEventListener("click", () => setMenu(!navLinks.classList.contains("open")));
-    navLinks.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
-
-    // Modal
-    const modal = $("projectModal");
-    let activeProject = null;
-    function fillModal(p) {
-      const t = I18N[lang];
-      $("modalCat").textContent = p.cat[lang];
-      $("modalTitle").textContent = p.title[lang];
-      $("modalDesc").textContent = p.summary[lang];
-      $("modalGallery").innerHTML = p.images.map((src) =>
-        `<img src="${esc(src)}" alt="${esc(p.title[lang])}" data-zoom="${esc(src)}" onerror="this.remove()" />`).join("");
-      $("modalArch").innerHTML = p.arch.map((n) => `<span class="arch-node">${esc(n)}</span>`).join("");
-      $("modalList").innerHTML = p.highlights[lang].map((h) => `<li>${esc(h)}</li>`).join("");
-      $("modalActions").innerHTML = p.liveUrl
-        ? `<a class="btn btn-primary" href="${esc(p.liveUrl)}" target="_blank" rel="noopener">${esc(t.btn_live)}</a>` : "";
-    }
-    function openModal(id) {
-      const p = PROJECTS.find((x) => x.id === id);
-      if (!p) return;
-      activeProject = p;
-      fillModal(p);
-      modal.classList.add("open");
-      document.body.classList.add("lock");
-      $("closeModal").focus();
-    }
-    function closeModal() { modal.classList.remove("open"); activeProject = null; document.body.classList.remove("lock"); }
-    $("closeModal").addEventListener("click", closeModal);
-    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
-
-    // Lightbox
-    const lightbox = $("lightbox");
-    function openLightbox(src) { $("lightboxImg").src = src; lightbox.classList.add("open"); }
-    lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
-
-    document.addEventListener("click", (e) => {
-      const ins = e.target.closest("[data-inspect]");
-      if (ins) return openModal(ins.dataset.inspect);
-      const z = e.target.closest("[data-zoom]");
-      if (z && !(z.classList && z.classList.contains("missing"))) openLightbox(z.dataset.zoom);
+    grid.querySelectorAll(".shot img").forEach((img) => {
+      const mark = () => img.parentElement.classList.add("missing");
+      img.addEventListener("error", mark);
+      if (img.complete && img.naturalWidth === 0) mark();
     });
-    document.addEventListener("keydown", (e) => {
-      if (e.key !== "Escape") return;
-      if (lightbox.classList.contains("open")) lightbox.classList.remove("open");
-      else if (modal.classList.contains("open")) closeModal();
-      else setMenu(false);
-    });
+  }
 
-    // Contact
-    function toast(msg) {
-      const el = $("toast");
-      el.textContent = msg; el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2600);
-    }
-    $("contactForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const t = I18N[lang];
-      const name = $("cName").value.trim();
-      const msg = $("cMsg").value.trim();
-      if (!msg) { $("cMsg").focus(); return toast(t.msg_empty); }
-      const text = (name ? `${t.msg_hello} ${name}.\n\n` : "") + msg;
-      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  function applyLanguage(l) {
+    lang = l;
+    const t = I18N[l];
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === l));
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const k = el.dataset.i18n;
+      if (t[k] !== undefined) el.textContent = t[k];
     });
-    $("copyEmail").addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(EMAIL); toast(I18N[lang].copied); }
-      catch (e) { window.location.href = "mailto:" + EMAIL; }
-    });
+    $("fltAll").textContent = `${t.flt_all} (${PROJECTS.length})`;
+    document.title = l === "ar"
+            ? "بهاء الدين عثمان محمد | مطوّر Odoo وPython وأنظمة الواجهات الخلفية"
+            : "Bahaeldin Osman Mohamed | Odoo, Python & Backend Developer";
+    try { localStorage.setItem("lang", l); } catch (e) {}
+    renderProjects();
+    if (activeProject) fillModal(activeProject);
+  }
 
-    applyLanguage(initial);
-  </script>
+  // Language init: saved choice, else browser language, else Arabic
+  let initial = "ar";
+  try {
+    const saved = localStorage.getItem("lang");
+    if (saved === "ar" || saved === "en") initial = saved;
+    else if (navigator.language && !navigator.language.toLowerCase().startsWith("ar")) initial = "en";
+  } catch (e) {}
+
+  document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => applyLanguage(b.dataset.lang)));
+
+  document.querySelectorAll(".filter-btn").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach((x) => x.classList.remove("active"));
+    b.classList.add("active");
+    filter = b.dataset.filter;
+    renderProjects();
+  }));
+
+  // Mobile menu
+  const menuBtn = $("menuBtn"), navLinks = $("navLinks");
+  function setMenu(open) { navLinks.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", String(open)); }
+  menuBtn.addEventListener("click", () => setMenu(!navLinks.classList.contains("open")));
+  navLinks.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+
+  // Modal
+  const modal = $("projectModal");
+  let activeProject = null;
+  function fillModal(p) {
+    const t = I18N[lang];
+    $("modalCat").textContent = p.cat[lang];
+    $("modalTitle").textContent = p.title[lang];
+    $("modalDesc").textContent = p.summary[lang];
+    $("modalGallery").innerHTML = p.images.map((src) =>
+            `<img src="${esc(src)}" alt="${esc(p.title[lang])}" data-zoom="${esc(src)}" loading="lazy" decoding="async" onerror="this.remove()" />`).join("");
+    $("modalArch").innerHTML = p.arch.map((n) => `<span class="arch-node">${esc(n)}</span>`).join("");
+    $("modalList").innerHTML = p.highlights[lang].map((h) => `<li>${esc(h)}</li>`).join("");
+    $("modalActions").innerHTML = p.liveUrl
+            ? `<a class="btn btn-primary" href="${esc(p.liveUrl)}" target="_blank" rel="noopener">${esc(t.btn_live)}</a>` : "";
+  }
+  function openModal(id) {
+    const p = PROJECTS.find((x) => x.id === id);
+    if (!p) return;
+    activeProject = p;
+    fillModal(p);
+    modal.classList.add("open");
+    document.body.classList.add("lock");
+    $("closeModal").focus();
+  }
+  function closeModal() { modal.classList.remove("open"); activeProject = null; document.body.classList.remove("lock"); }
+  $("closeModal").addEventListener("click", closeModal);
+  modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
+  // Lightbox
+  const lightbox = $("lightbox");
+  function openLightbox(src) { $("lightboxImg").src = src; lightbox.classList.add("open"); }
+  lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+
+  document.addEventListener("click", (e) => {
+    const ins = e.target.closest("[data-inspect]");
+    if (ins) return openModal(ins.dataset.inspect);
+    const z = e.target.closest("[data-zoom]");
+    if (z && !(z.classList && z.classList.contains("missing"))) openLightbox(z.dataset.zoom);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (lightbox.classList.contains("open")) lightbox.classList.remove("open");
+    else if (modal.classList.contains("open")) closeModal();
+    else setMenu(false);
+  });
+
+  // Contact
+  function toast(msg) {
+    const el = $("toast");
+    el.textContent = msg; el.classList.add("show");
+    setTimeout(() => el.classList.remove("show"), 2600);
+  }
+  $("contactForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const t = I18N[lang];
+    const name = $("cName").value.trim();
+    const msg = $("cMsg").value.trim();
+    if (!msg) { $("cMsg").focus(); return toast(t.msg_empty); }
+    const text = (name ? `${t.msg_hello} ${name}.\n\n` : "") + msg;
+    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  });
+  $("copyEmail").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(EMAIL); toast(I18N[lang].copied); }
+    catch (e) { window.location.href = "mailto:" + EMAIL; }
+  });
+
+  applyLanguage(initial);
+</script>
 </body>
 </html>
