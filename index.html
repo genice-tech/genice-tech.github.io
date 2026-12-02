@@ -110,11 +110,16 @@
     }
     .nav-inner { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); gap: 12px; }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; min-width: 0; }
-    .brand-mark {
-      width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
-      background: var(--sand); color: var(--on-sand);
-      display: grid; place-items: center; font-weight: 700; font-size: 0.9rem;
+
+    /* تم تعديل هذا الجزء ليحتوي على الصورة بدلاً من الأحرف */
+    .brand-img {
+      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+      object-fit: cover;
+      border: 2px solid var(--sand);
+      background: var(--surface-2);
+      display: block;
     }
+
     .brand-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.98rem; }
     .nav-links { display: flex; align-items: center; gap: 26px; font-size: 0.93rem; color: var(--soft); }
     .nav-links a { padding: 6px 0; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
@@ -364,7 +369,8 @@
 <header>
   <div class="container nav-inner">
     <a href="#top" class="brand" aria-label="Home">
-      <span class="brand-mark">BO</span>
+      <!-- تم استبدال النص هنا بالصورة الشخصية -->
+      <img src="images/profile.jpg" alt="Bahaeldin Osman" class="brand-img" />
       <span class="brand-name" data-i18n="brand">بهاء الدين عثمان</span>
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Main">
